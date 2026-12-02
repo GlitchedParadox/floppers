@@ -2,6 +2,6 @@ local new_script = {
 	extends = Node,
 }
 
-print("hello Jored")
+print("Hello Jored!")
 
 return new_script

@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cfxgfbx6fm7me"]
-
-[ext_resource type="Script" uid="uid://c2r660cww2ige" path="res://new_script.lua" id="1_a202f"]
-
-[node name="Node3D" type="Node3D" unique_id=1713227958]
-script = ExtResource("1_a202f")
