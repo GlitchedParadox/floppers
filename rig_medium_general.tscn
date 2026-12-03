@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dpejlstf0k1kr"]
+
+[ext_resource type="PackedScene" uid="uid://diippj865d55l" path="res://addons/KayKit_Adventurers_2.0_FREE/Animations/gltf/Rig_Medium/Rig_Medium_General.glb" id="1_rfpod"]
+
+[node name="Rig_Medium_General" unique_id=1814387770 instance=ExtResource("1_rfpod")]
