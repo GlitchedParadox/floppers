@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://cnb8h223ykdm6"]
-
-[ext_resource type="PackedScene" uid="uid://dgyj5a8xyoccp" path="res://addons/KayKit_Adventurers_2.0_FREE/Characters/gltf/Barbarian.glb" id="1_ofhl6"]
-
-[node name="Barbarian" unique_id=1432724598 instance=ExtResource("1_ofhl6")]
