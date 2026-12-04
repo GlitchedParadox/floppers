@@ -44,6 +44,9 @@ extends CharacterBody3D
 ## Name of Input Action to toggle freefly mode.
 @export var input_freefly : String = "freefly"
 
+@onready var fish: Node3D = $AuxScene
+
+
 var mouse_captured : bool = false
 var look_rotation : Vector2
 var move_speed : float = 0.0
@@ -52,11 +55,14 @@ var freeflying : bool = false
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
+@onready var water: MeshInstance3D = $MeshInstance3D2
 
 func _ready() -> void:
 	check_input_mappings()
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
+	water.visible = false
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
@@ -65,9 +71,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_ESCAPE):
 		release_mouse()
 	
-	# Look around
-	if mouse_captured and event is InputEventMouseMotion:
-		rotate_look(event.relative)
+	## Look around
+	#if mouse_captured and event is InputEventMouseMotion:
+		#rotate_look(event.relative)
 	
 	# Toggle freefly mode
 	if can_freefly and Input.is_action_just_pressed(input_freefly):
@@ -176,3 +182,19 @@ func check_input_mappings():
 	if can_freefly and not InputMap.has_action(input_freefly):
 		push_error("Freefly disabled. No InputAction found for input_freefly: " + input_freefly)
 		can_freefly = false
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	#var new_material := StandardMaterial3D.new()
+	#new_material.albedo_color = Color.RED # 
+	#mesh_instance.set_surface_override_material(0, new_material)
+	$MeshInstance3D2.visible = true;
+	pass # Replace with function body.
+
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	#var new_material := StandardMaterial3D.new()
+	#new_material.albedo_color = Color.WHITE # 
+	#mesh_instance.set_surface_override_material(0, new_material)
+	$MeshInstance3D2.visible = false;
+	pass # Replace with function body.

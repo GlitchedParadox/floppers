@@ -1,31 +1,46 @@
 [gd_scene format=3 uid="uid://bs72ogkvdd7d6"]
 
 [ext_resource type="Script" uid="uid://ddyk48n8oelub" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
+[ext_resource type="Shader" uid="uid://c8000dcciyk6e" path="res://under-water.gdshader" id="2_wr06p"]
+[ext_resource type="PackedScene" uid="uid://b2qm650luc0yc" path="res://addons/rainbow-trout/rainbow-trout.glb" id="7_q1ipm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_hwi3f"]
+[sub_resource type="BoxMesh" id="BoxMesh_hwi3f"]
+size = Vector3(1, 5, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wr06p"]
+render_priority = 0
+shader = ExtResource("2_wr06p")
+shader_parameter/base_color = Color(0.06815068, 0.58321196, 0.7143737, 0.34117648)
 
 [node name="ProtoController" type="CharacterBody3D" unique_id=988238445]
 script = ExtResource("1_ucva2")
 metadata/_tc_uuid = "6313505643750921747"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=748139090]
-transform = Transform3D(0.99991536, -8.534431e-10, -0.013008942, 0.0033669625, 0.9659258, 0.2587971, 0.012565673, -0.25881898, 0.96584404, -0.04613495, 2.9215546, 3.33313)
+transform = Transform3D(0.0125656305, -0.25881898, 0.96584415, 0.0033669623, 0.9659259, 0.25879708, -0.9999154, 1.21082175e-08, 0.013008901, 7.953865, 2.9215546, 0.33312988)
 metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2412147607537258825"
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=571452988]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_iof21")
 metadata/_tc_uuid = "1974707194956874003"
+metadata/_tc_offline_added = true
 
 [node name="Head" type="Node3D" parent="." unique_id=538735650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 metadata/_tc_uuid = "4354119308839123417"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1305605596]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_hwi3f")
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=401484120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -0.10000038)
+mesh = SubResource("BoxMesh_hwi3f")
+surface_material_override/0 = SubResource("ShaderMaterial_wr06p")
+metadata/_tc_offline_added = true
+
+[node name="AuxScene" parent="." unique_id=749936176 instance=ExtResource("7_q1ipm")]
+transform = Transform3D(-10, 0, -8.742278e-07, 0, 10, 0, 8.742278e-07, 0, -10, 0, 1, 0)
 metadata/_tc_offline_added = true
