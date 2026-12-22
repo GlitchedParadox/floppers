@@ -1,0 +1,14 @@
+{
+	"workspace": {
+		"library": [
+            "addons/lua-gdextension/lua_api_definitions"
+		]
+	},
+    "diagnostics.globals": [
+        "extends"
+    ],
+    "diagnostics.disable": [
+        "missing-parameter",
+        "param-type-mismatch"
+    ]
+}
