@@ -26,9 +26,11 @@ var PlrRotZ:float = 0
 
 var Momentum:float = 0
 
-#States
-
-var IsInWater:bool = false
+#Movespeed,aceel variables
+var swim_speed: float = 28
+var acceleration: float = 28
+var water_drag: float = 28
+var turn_speed: float = 28
 
 # --- Live Cooldowns & States  ((placeholders)---
 var Ability1_Cd: float = 0
@@ -36,6 +38,7 @@ var Ability2_CD: float = 0
 #Is holding..
 var IsSprinting: bool = false
 var HasProcUpdraft: bool = false
+var IsInWater:bool = false
 
 var gold: float = 0
 var inventory: Array = []

@@ -3,23 +3,22 @@ extends Node
 
 
 # Called when the node enters the scene tree for the first time.
-func _ready(player) -> void:
+func _ready() -> void:
+	print("im a fish")
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(player,delta: float) -> void:
+func _process(delta) -> void:
 	pass
 
-func _physics_process(player,delta: float) -> void:
+func _physics_process(delta) -> void:
 	pass
 
 
 
 
 func smooth_angle(current:float,target:float,weight:float) -> float:
-	var diff = lerp((target - current + PI) % (2 * PI) - PI)
-	return current + diff * min(weight, 1.0)
+	return lerp_angle(current,target,min(weight,1))
 
 
 func update(player,delta: float):
@@ -39,10 +38,10 @@ func update(player,delta: float):
 		var mouse_world_pos = ray_origin + (ray_dir * t)
 
 		var diff = mouse_world_pos - player.global_position
-		var target_angle = math.atan(-diff.y, diff.z)
+		var target_angle = atan2(-diff.y, diff.z)
 
 		var rot = player.rotation
-		rot.x = smooth_angle(rot.x, target_angle, turn_speed * delta)
+		rot.x = smooth_angle(rot.x, target_angle, FishClipboard.turn_speed * delta)
 		player.rotation = rot
 	
 
@@ -50,19 +49,19 @@ func update(player,delta: float):
 	var strafe_input = 0
 
 	#MOVE LOGIC
-	if Input.is_key_pressed("KEY_W"):
+	if Input.is_key_pressed(KEY_W):
 		foward_input = foward_input + 1
 
 
-	if Input.is_key_pressed("KEY_S"):
+	if Input.is_key_pressed(KEY_S):
 		foward_input = foward_input - 0.5
 
 
-	if Input.is_key_pressed("KEY_A"):
+	if Input.is_key_pressed(KEY_A):
 		strafe_input = strafe_input -0.7
 
 
-	if Input.is_key_pressed("KEY_D"):
+	if Input.is_key_pressed(KEY_D):
 		strafe_input = strafe_input + 0.7
 
 
@@ -77,10 +76,10 @@ func update(player,delta: float):
 	player.gravity_scale = 0
 
 	if move_dir.length() > 0:
-		var target_vel = move_dir * swim_Speed
-		player.linear_velocity = player.linear_velocity.lerp(target_vel,acceleration * delta)
+		var target_vel = move_dir * FishClipboard.swim_speed
+		player.linear_velocity = player.linear_velocity.lerp(target_vel,FishClipboard.acceleration * delta)
 	else:
-		player.linear_velocity = player.linear_velocity.lerp(Vector3.ZERO , water_Drag * delta)
+		player.linear_velocity = player.linear_velocity.lerp(Vector3.ZERO , FishClipboard.water_drag * delta)
 
 
 	var vel = player.linear_velocity
