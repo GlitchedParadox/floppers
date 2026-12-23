@@ -12,9 +12,6 @@ var followspeed:float = 5.0
 func _ready() -> void:
 	print(camera.global_position)
 	print("ready!")
-	while is_inside_tree():
-		await get_tree().create_timer(1)
-		print(str(player.global_position))
 	pass # Replace with function body.
 
 
