@@ -1,0 +1,326 @@
+[gd_scene format=3 uid="uid://c2p8jup7jk16g"]
+
+[ext_resource type="PackedScene" uid="uid://i4y8o6sx8hct" path="res://Scenes/FishCharacter3d.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://ckhyx7m76hepe" path="res://checker_black_512x512.png" id="3_h2yge"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_51g8e"]
+size = Vector3(13, 9, 57)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_texture = ExtResource("3_h2yge")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_triplanar = true
+uv2_world_triplanar = true
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_272bh"]
+data = PackedVector3Array(-6.5, 4.5, 28.5, 6.5, 4.5, 28.5, -6.5, -4.5, 28.5, 6.5, 4.5, 28.5, 6.5, -4.5, 28.5, -6.5, -4.5, 28.5, 6.5, 4.5, -28.5, -6.5, 4.5, -28.5, 6.5, -4.5, -28.5, -6.5, 4.5, -28.5, -6.5, -4.5, -28.5, 6.5, -4.5, -28.5, 6.5, 4.5, 28.5, 6.5, 4.5, -28.5, 6.5, -4.5, 28.5, 6.5, 4.5, -28.5, 6.5, -4.5, -28.5, 6.5, -4.5, 28.5, -6.5, 4.5, -28.5, -6.5, 4.5, 28.5, -6.5, -4.5, -28.5, -6.5, 4.5, 28.5, -6.5, -4.5, 28.5, -6.5, -4.5, -28.5, 6.5, 4.5, 28.5, -6.5, 4.5, 28.5, 6.5, 4.5, -28.5, -6.5, 4.5, 28.5, -6.5, 4.5, -28.5, 6.5, 4.5, -28.5, -6.5, -4.5, 28.5, 6.5, -4.5, 28.5, -6.5, -4.5, -28.5, 6.5, -4.5, 28.5, 6.5, -4.5, -28.5, -6.5, -4.5, -28.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_erq7q"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.23921569, 0.4627451, 1, 1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5vw27"]
+data = PackedVector3Array(-6.5, 4.5, 28.5, 6.5, 4.5, 28.5, -6.5, -4.5, 28.5, 6.5, 4.5, 28.5, 6.5, -4.5, 28.5, -6.5, -4.5, 28.5, 6.5, 4.5, -28.5, -6.5, 4.5, -28.5, 6.5, -4.5, -28.5, -6.5, 4.5, -28.5, -6.5, -4.5, -28.5, 6.5, -4.5, -28.5, 6.5, 4.5, 28.5, 6.5, 4.5, -28.5, 6.5, -4.5, 28.5, 6.5, 4.5, -28.5, 6.5, -4.5, -28.5, 6.5, -4.5, 28.5, -6.5, 4.5, -28.5, -6.5, 4.5, 28.5, -6.5, -4.5, -28.5, -6.5, 4.5, 28.5, -6.5, -4.5, 28.5, -6.5, -4.5, -28.5, 6.5, 4.5, 28.5, -6.5, 4.5, 28.5, 6.5, 4.5, -28.5, -6.5, 4.5, 28.5, -6.5, 4.5, -28.5, 6.5, 4.5, -28.5, -6.5, -4.5, 28.5, 6.5, -4.5, 28.5, -6.5, -4.5, -28.5, 6.5, -4.5, 28.5, 6.5, -4.5, -28.5, -6.5, -4.5, -28.5)
+
+[sub_resource type="Environment" id="Environment_erq7q"]
+background_energy_multiplier = 1.2
+sdfgi_bounce_feedback = 1.01
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_51g8e"]
+
+[sub_resource type="Compositor" id="Compositor_b23pe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_erq7q"]
+
+[node name="main" type="Node3D" unique_id=1701070738]
+metadata/_tc_uuid = "4881647426939631116"
+
+[node name="Faller" type="MeshInstance3D" parent="." unique_id=431230820]
+transform = Transform3D(1.0000013, 3.249528e-13, -1.6186442e-07, -2.5532042e-13, 32.234146, -2.3982497e-07, 6.374768e-07, -1.7211886e-06, 0.2679772, -9.000053, 190.32518, 412.64105)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Faller" unique_id=135783320]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Faller/StaticBody3D" unique_id=1423373040]
+transform = Transform3D(0.99999994, 3.3881318e-21, 0, 0, 0.9999999, 0, 0, 2.842171e-14, 0.9999998, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test11" type="MeshInstance3D" parent="." unique_id=1643799819]
+transform = Transform3D(1.0000014, -1.5875376e-14, -4.6861584e-07, -7.520541e-15, 15.086686, 1.7338687e-07, 2.507826e-07, 3.6040703e-07, 3.491724, -0.9999771, 65.96932, -306.76678)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test11" unique_id=2096487536]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test11/StaticBody3D" unique_id=946782481]
+transform = Transform3D(1, -6.7762636e-21, 2.842171e-14, 1.0587912e-22, 1.0000001, 8.881784e-16, 7.1054274e-15, 7.1054274e-15, 1.0000001, -0.9999987, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test8" type="MeshInstance3D" parent="." unique_id=961817519]
+transform = Transform3D(1.0000005, 7.139937e-14, -7.856023e-08, -1.0219081e-14, 9.602958, -1.5151487e-08, 3.093996e-07, -4.6103114e-07, 0.6447123, -3.0000038, -7.7287903, 64.930305)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test8" unique_id=892131936]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test8/StaticBody3D" unique_id=634329751]
+transform = Transform3D(0.99999994, 3.3881318e-21, 0, 0, 0.9999999, 0, 0, 2.842171e-14, 0.9999998, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test8" type="MeshInstance3D" parent="Test8" unique_id=2126982960]
+transform = Transform3D(1.0000005, 7.139946e-15, -7.856022e-08, -1.0219081e-14, 0.96029544, -1.5151485e-08, 3.0939958e-07, -4.6103025e-08, 0.64471227, -2.9999661, 1.3309193, 545.76495)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test8/Test8" unique_id=224913351]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test8/Test8/StaticBody3D" unique_id=1811023941]
+transform = Transform3D(0.99999994, 3.3881318e-21, 0, 0, 0.9999999, 0, 0, 2.842171e-14, 0.9999998, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="PlayerCamera3D" type="Camera3D" parent="." unique_id=1272676707]
+transform = Transform3D(-0.18222623, 0, 0.98325664, 0, 1, 0, -0.98325664, 0, -0.18222623, 108.846115, 106.5029, -219.33772)
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2845310011468809917"
+
+[node name="PlayerCharacter3D" parent="." unique_id=312933548 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2, 139, -219)
+
+[node name="Test5" type="MeshInstance3D" parent="." unique_id=49267408]
+transform = Transform3D(1, 1.5632413e-14, -1.921877e-08, 0, -3.8841598, -1.0120577e-08, 8.742278e-08, -1.7881393e-07, 0.21983711, -3, 17, -95)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test5" unique_id=1136784222]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test5/StaticBody3D" unique_id=1721282214]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=337714258]
+transform = Transform3D(0.6, 0, 0, 0, -1.9576169, 1.6897914e-08, 0, -9.0122235e-08, 0.55398947, -3, 13, -78)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_erq7q")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2204194235653367226"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Water" unique_id=300609175]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2049064389500733911"
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Water/StaticBody3D" unique_id=609248691]
+shape = SubResource("ConcavePolygonShape3D_5vw27")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "8669740298982675782"
+
+[node name="Water" type="MeshInstance3D" parent="Water" unique_id=1544789561]
+transform = Transform3D(0.59999985, 0, 0, 0, -4.052291, 1.3383219e-07, 0, -1.8655135e-07, 4.3875976, -3, 5.8484406, 418.3996)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_erq7q")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2204194235653367226"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Water/Water" unique_id=537429948]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2049064389500733911"
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Water/Water/StaticBody3D" unique_id=963321565]
+shape = SubResource("ConcavePolygonShape3D_5vw27")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "8669740298982675782"
+
+[node name="Water" type="MeshInstance3D" parent="Water/Water" unique_id=846631343]
+transform = Transform3D(0.59999967, 0, 0, 0, -0.77803934, 4.0149615e-08, 0, -3.5817912e-08, 1.3162795, -3, -1.210841, 65.82381)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_erq7q")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2204194235653367226"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Water/Water/Water" unique_id=883071863]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2049064389500733911"
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Water/Water/Water/StaticBody3D" unique_id=1756633436]
+shape = SubResource("ConcavePolygonShape3D_5vw27")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "8669740298982675782"
+
+[node name="Fishplrmodelv4(updated)" type="Node3D" parent="." unique_id=1868242346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27, -94)
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "4343207898974165657"
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=928822662]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 56, 0)
+directional_shadow_split_1 = 0.19
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "7785363302891673215"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1201941494]
+environment = SubResource("Environment_erq7q")
+camera_attributes = SubResource("CameraAttributesPractical_51g8e")
+compositor = SubResource("Compositor_b23pe")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5629782575432858526"
+
+[node name="fishplrmodelv5" type="Node3D" parent="." unique_id=848417156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, -8)
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2018447521214320670"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1614148954]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "7920133352713219116"
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Area3D" unique_id=2070616362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -52, 0)
+shape = SubResource("ConcavePolygonShape3D_5vw27")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "8669740298982675782"
+
+[node name="Test6" type="MeshInstance3D" parent="." unique_id=1588317299]
+transform = Transform3D(1, 1.0421609e-14, -1.921877e-08, 0, -2.5894399, -1.0120577e-08, 8.742278e-08, -1.1920929e-07, 0.21983711, -3, 13, -56)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test6" unique_id=1107558941]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test6/StaticBody3D" unique_id=13590666]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test7" type="MeshInstance3D" parent="." unique_id=1993937488]
+transform = Transform3D(1.0000005, 5.002371e-15, -2.2197679e-07, 0, -1.2429309, -1.16892664e-07, 8.742281e-08, -5.7220443e-08, 2.5391188, -3, 5, 11)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test7" unique_id=557635277]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test7/StaticBody3D" unique_id=1633016789]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test9" type="MeshInstance3D" parent="." unique_id=1024216018]
+transform = Transform3D(1.0000006, 5.0023708e-15, -5.811353e-07, 0, -1.2429308, -3.0602502e-07, 8.7422826e-08, -5.7220436e-08, 6.6474133, -3, -40, 272)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test9" unique_id=866873907]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test9/StaticBody3D" unique_id=1421493993]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test10" type="MeshInstance3D" parent="." unique_id=1268695402]
+transform = Transform3D(1.0000007, 1.5632408e-14, -1.6335954e-07, 0, -3.8841584, -8.6024905e-08, 8.742284e-08, -1.7881388e-07, 1.8686155, -3, 17, -154)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test10" unique_id=1042388882]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test10/StaticBody3D" unique_id=787986643]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test12" type="MeshInstance3D" parent="." unique_id=1817148549]
+transform = Transform3D(1.0000005, 2.7015972e-14, -7.856022e-08, -1.0219081e-14, 3.6335511, -1.5151485e-08, 3.093996e-07, -1.7444418e-07, 0.64471227, -4.000004, 37.27121, 241.9303)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test12" unique_id=1820684058]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test12/StaticBody3D" unique_id=1814125472]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Test12" type="MeshInstance3D" parent="Test12" unique_id=2027017143]
+transform = Transform3D(0.999999, 5.40323e-15, -4.242228e-07, -1.0219011e-14, 0.7267043, -8.1817255e-08, 3.0939617e-07, -3.4887577e-08, 3.4814076, -3.999992, -3.460291, 387.73123)
+mesh = SubResource("BoxMesh_51g8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "2136745451722485707"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Test12/Test12" unique_id=1844449142]
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5597494936728821621"
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Test12/Test12/StaticBody3D" unique_id=417397007]
+shape = SubResource("ConcavePolygonShape3D_272bh")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "5194984650365769687"
+
+[node name="Start" type="MeshInstance3D" parent="." unique_id=512690353]
+transform = Transform3D(1, 0, 0, 0, 3.57, 0, 0, 0, 1, 0, 156, -213)
+mesh = SubResource("BoxMesh_erq7q")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "3819446728057432451"
+
+[node name="End" type="MeshInstance3D" parent="." unique_id=1135446995]
+transform = Transform3D(1, 0, 0, 0, 3.57, 0, 0, 0, 1, 0, 78, 538)
+mesh = SubResource("BoxMesh_erq7q")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "8893837826019272132"
+
+[node name="Button" type="MeshInstance3D" parent="." unique_id=1605755951]
+transform = Transform3D(1, 0, 0, 0, 16.422, 0, 0, 0, 15, 0, 14, 379)
+mesh = SubResource("BoxMesh_erq7q")
+metadata/_tc_offline_added = true
+metadata/_tc_uuid = "4314283112357090295"
