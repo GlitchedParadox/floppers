@@ -1,11 +1,31 @@
 extends RigidBody3D
 
 #DefineStatements
-@onready var is_in_water:bool = false
+@onready var is_in_water:bool = false # Depricated replace with FishClipboard
 
-##MovementSettings(inwater)
-var normal_accel:float = 1
-var sprint_accel:float = 2
+
+##MovementSettings(inair)
+@onready var is_charging = false
+@onready var chargedone = false
+@onready var targetPosZ: float = 0
+@onready var maxcharge = 20
+
+##Bones
+@onready var FishboneRagdoll = preload("res://controlsfolder/playcontrols/Ragdoll.gd")
+var spinebones = [
+	#NormalBones--
+	"Bone.001",
+	"Bone.002",
+	"Bone.003",
+	"Bone.004"
+]
+var finbones = [	#NormalBones
+	"Bone.005",
+	"Bone.006"
+]
+
+##Tweakables
+var twirl = 10
 
 
 # Called when the node enters the scene tree for the first time.

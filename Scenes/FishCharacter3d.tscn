@@ -77,6 +77,7 @@ bind/11/pose = Transform3D(0.92568123, 0.016586972, 0.3779408, 0.37799284, -1.25
 
 [node name="PlayerCharacter3D" type="RigidBody3D" unique_id=312933548]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+visible = false
 script = ExtResource("1_7ilxc")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "4564876599934224217"
