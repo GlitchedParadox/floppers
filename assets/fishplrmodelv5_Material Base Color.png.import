@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu31f5mxm3saa"
-path.s3tc="res://.godot/imported/fishplrmodelv2_Material Base Color.png-87a3fc7731470d986485c48ae796bba9.s3tc.ctex"
+uid="uid://da4vd6lscrcnb"
+path.s3tc="res://.godot/imported/fishplrmodelv5_Material Base Color.png-093bf4d2d89bf00bddfb6d2e6c30b88c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/fishplrmodelv2_Material Base Color.png"
-dest_files=["res://.godot/imported/fishplrmodelv2_Material Base Color.png-87a3fc7731470d986485c48ae796bba9.s3tc.ctex"]
+source_file="res://assets/fishplrmodelv5_Material Base Color.png"
+dest_files=["res://.godot/imported/fishplrmodelv5_Material Base Color.png-093bf4d2d89bf00bddfb6d2e6c30b88c.s3tc.ctex"]
 
 [params]
 

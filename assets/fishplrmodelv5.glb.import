@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://1b8cekih3rhm"
-path="res://.godot/imported/fishplrmodelv2.glb-daaa42e367c1446612bed5c5fbc45919.scn"
+uid="uid://c7a131d788y3d"
+path="res://.godot/imported/fishplrmodelv5.glb-0d88f1af22da2d4506abcf865a182dbb.scn"
 
 [deps]
 
-source_file="res://assets/fishplrmodelv2.glb"
-dest_files=["res://.godot/imported/fishplrmodelv2.glb-daaa42e367c1446612bed5c5fbc45919.scn"]
+source_file="res://assets/fishplrmodelv5.glb"
+dest_files=["res://.godot/imported/fishplrmodelv5.glb-0d88f1af22da2d4506abcf865a182dbb.scn"]
 
 [params]
 

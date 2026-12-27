@@ -10,8 +10,11 @@ extends RigidBody3D
 @onready var targetPosZ: float = 0
 @onready var maxcharge = 20
 
+##Preloaded Scripts
+const ragdollscript = preload("res://controlsfolder/playcontrols/Ragdoll.gd")
+var fih_ragdoll = ragdollscript.new() #-- use this pls
+
 ##Bones
-@onready var FishboneRagdoll = preload("res://controlsfolder/playcontrols/Ragdoll.gd")
 var spinebones = [
 	#NormalBones--
 	"Bone.001",
@@ -30,10 +33,11 @@ var twirl = 10
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	fih_ragdoll.init(self)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	fih_ragdoll.ragdollupdate(self , delta)
 	pass

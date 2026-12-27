@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2p8jup7jk16g"]
 
-[ext_resource type="PackedScene" uid="uid://i4y8o6sx8hct" path="res://Scenes/FishCharacter3d.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://0roa5u5mtltf" path="res://assets/plr_character.tscn" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://ckhyx7m76hepe" path="res://checker_black_512x512.png" id="3_h2yge"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_51g8e"]
@@ -110,9 +110,6 @@ metadata/_tc_uuid = "5194984650365769687"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31, 0)
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "2845310011468809917"
-
-[node name="PlayerCharacter3D" parent="." unique_id=312933548 instance=ExtResource("2_0xm2m")]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2, 139, -219)
 
 [node name="Test5" type="MeshInstance3D" parent="." unique_id=49267408]
 transform = Transform3D(1, 1.5632413e-14, -1.921877e-08, 0, -3.8841598, -1.0120577e-08, 8.742278e-08, -1.7881393e-07, 0.21983711, -3, 17, -95)
@@ -308,7 +305,7 @@ metadata/_tc_offline_added = true
 metadata/_tc_uuid = "5194984650365769687"
 
 [node name="Start" type="MeshInstance3D" parent="." unique_id=512690353]
-transform = Transform3D(1, 0, 0, 0, 3.57, 0, 0, 0, 1, 0, 156, -213)
+transform = Transform3D(1, 0, 0, 0, 3.57, 0, 0, 0, 1, 0, 220, -213)
 mesh = SubResource("BoxMesh_erq7q")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "3819446728057432451"
@@ -324,3 +321,6 @@ transform = Transform3D(1, 0, 0, 0, 16.422, 0, 0, 0, 15, 0, 14, 379)
 mesh = SubResource("BoxMesh_erq7q")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "4314283112357090295"
+
+[node name="PlrCharacter" parent="." unique_id=1661141624 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 193, -128)

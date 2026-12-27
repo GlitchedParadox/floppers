@@ -32,6 +32,9 @@ var acceleration: float = 28
 var water_drag: float = 28
 var turn_speed: float = 28
 
+#States
+var state = "inair" # other states are inair,inwater,frozen(use this for pre cutscene)
+
 # --- Live Cooldowns & States  ((placeholders)---
 var Ability1_Cd: float = 0
 var Ability2_CD: float = 0

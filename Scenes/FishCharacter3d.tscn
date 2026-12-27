@@ -94,12 +94,14 @@ metadata/_tc_uuid = "4460910896032778094"
 
 [node name="Armature" type="Node3D" parent="." unique_id=1907243653]
 metadata/_tc_uuid = "265529787158100313"
+metadata/_tc_offline_added = true
 
 [node name="FishMesh" type="MeshInstance3D" parent="Armature" unique_id=738380490]
 mesh = SubResource("ArrayMesh_eoq4k")
 skin = SubResource("Skin_ocl45")
 skeleton = NodePath("../Skeleton3D")
 metadata/_tc_uuid = "4610433325495193349"
+metadata/_tc_offline_added = true
 
 [node name="Skeleton3D" type="Skeleton3D" parent="Armature" unique_id=547607819]
 bones/0/name = "Bone"
@@ -187,6 +189,7 @@ bones/11/position = Vector3(-3.1432137e-09, 3.6804192, 1.1650582e-07)
 bones/11/rotation = Quaternion(0.0388176, 1.7814676e-08, -0.19406785, 0.9802198)
 bones/11/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
 metadata/_tc_uuid = "5391602169181484209"
+metadata/_tc_offline_added = true
 
 [node name="CameraController" type="Node" parent="." unique_id=1493886323]
 script = ExtResource("2_nvmqj")

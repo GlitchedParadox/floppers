@@ -1,4 +1,4 @@
-var is_ragdoll_enabled = false
+var was_in_air = false 
 var time_passed = 0.0
 var current_bend = 0.0
 var skeleton = null
@@ -45,22 +45,27 @@ func init(player:Node) -> void:
 			fin_indices.append(idx)
 
 
-func set_enabled(enabled:bool) -> void:
-	is_enabled = enabled
-	if not is_enabled and skeleton != null:
-		for idx in spine_indices:
-			skeleton.reset_bone_pose(idx)
 
-		for idx in fin_indices:
-			skeleton.reset_bone_pose(idx)
-			
-
-
-
-func update(player:RigidBody3D, delta: float) -> void:
-	if not is_enabled or not skeleton:
+func ragdollupdate(player:RigidBody3D, delta: float) -> void:
+	if not skeleton:
 		return
+	
+	if FishClipboard.state != "inair":
+		print(FishClipboard.state)
+		
+		if was_in_air:
+			#resetbones
+			for idx in spine_indices:
+				skeleton.reset_bone_pose(idx)
 
+			for idx in fin_indices:
+				skeleton.reset_bone_pose(idx)
+		was_in_air = false
+		
+		return
+	
+	was_in_air = true
+	
 	var speed = player.linear_velocity.length()
 	time_passed = time_passed + delta * (3.0 + speed * 0.4)
 
@@ -68,7 +73,7 @@ func update(player:RigidBody3D, delta: float) -> void:
 	target_bend = max(-0.35,min(0.35,target_bend))
 	current_bend += (target_bend - current_bend) * min(spring_stiffness * delta,1.0)
 
-	for i in range(spine_indices):
+	for i in range(spine_indices.size()):
 		var idx = spine_indices[i]
 		
 		var wave = sin(time_passed - (i * 0.6)) * wiggle_strenght * min(speed / 10.0, 1.5)
@@ -77,7 +82,7 @@ func update(player:RigidBody3D, delta: float) -> void:
 		skeleton.set_bone_pose_rotation(idx, rot_x * rot_y)
 
 	
-	for i in range(fin_indices):
+	for i in range(fin_indices.size()):
 		var idx = fin_indices[i]
 		
 		var flap = sin(time_passed * 1.2 + i) * 0.2
