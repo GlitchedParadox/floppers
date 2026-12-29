@@ -323,4 +323,4 @@ metadata/_tc_offline_added = true
 metadata/_tc_uuid = "4314283112357090295"
 
 [node name="PlrCharacter" parent="." unique_id=1661141624 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 193, -128)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 193, -128)

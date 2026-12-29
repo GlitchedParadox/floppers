@@ -6,12 +6,13 @@ var is_enabled = true
 
 #tweakable spring/flop feel
 var wiggle_speed = 10
-var wiggle_strenght = 0.14
+var wiggle_strenght = 0.45
 var turn_lag_strength = 0.04
 var spring_stiffness = 8
 
 var spinebones = [
 	#NormalBones--
+	"Bone",
 	"Bone.001",
 	"Bone.002",
 	"Bone.003",
@@ -69,17 +70,31 @@ func ragdollupdate(player:RigidBody3D, delta: float) -> void:
 	var speed = player.linear_velocity.length()
 	time_passed = time_passed + delta * (3.0 + speed * 0.4)
 
-	var target_bend = -player.linear_velocity.y * turn_lag_strength
+	var target_bend = -player.linear_velocity.y* turn_lag_strength
 	target_bend = max(-0.35,min(0.35,target_bend))
 	current_bend += (target_bend - current_bend) * min(spring_stiffness * delta,1.0)
 
 	for i in range(spine_indices.size()):
 		var idx = spine_indices[i]
 		
-		var wave = sin(time_passed - (i * 0.6)) * wiggle_strenght * min(speed / 10.0, 1.5)
-		var rot_x = Quaternion(Vector3.RIGHT, current_bend)
-		var rot_y = Quaternion(Vector3.UP, wave) 
-		skeleton.set_bone_pose_rotation(idx, rot_x * rot_y)
+		var bend_multiplier = float(i+1) / spine_indices.size()
+		var wave = sin(time_passed -(i*0.6))
+
+		var bend = wave * wiggle_strenght * bend_multiplier
+		bend *= min(speed/ 10, 1.5)
+		
+		var rot = Quaternion(Vector3.UP, bend)
+		
+		skeleton.set_bone_pose_rotation(idx ,rot )
+		#var wave = sin(time_passed - (i * 0.6)) * wiggle_strenght * min(speed / 10.0, 1.5)
+		#var turn = current_bend
+		#var rot = Quaternion(Vector3.UP,wave+turn)
+		
+		#skeleton.set_bone_pose_rotation(idx,rot)
+		
+		#var rot_x = Quaternion(Vector3.RIGHT, current_bend)
+		#var rot_y = Quaternion(Vector3.UP, wave) 
+		#skeleton.set_bone_pose_rotation(idx, rot_x * rot_y)
 
 	
 	for i in range(fin_indices.size()):

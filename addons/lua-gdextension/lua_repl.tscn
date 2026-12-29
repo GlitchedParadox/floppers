@@ -1,56 +1,66 @@
-[gd_scene load_steps=2 format=3 uid="uid://4lq5s4lnqg8c"]
+[gd_scene format=3 uid="uid://4lq5s4lnqg8c"]
 
 [ext_resource type="Script" uid="uid://bjod0yq2efea8" path="res://addons/lua-gdextension/lua_repl.gd" id="1_gf8ka"]
 
-[node name="LuaRepl" type="VBoxContainer"]
+[node name="LuaRepl" type="VBoxContainer" unique_id=306546822]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gf8ka")
+metadata/_tc_uuid = "6361433864075828880"
 
-[node name="Header" type="HBoxContainer" parent="."]
+[node name="Header" type="HBoxContainer" parent="." unique_id=2131552898]
 layout_mode = 2
+metadata/_tc_uuid = "1871476214751599078"
 
-[node name="Title" type="Label" parent="Header"]
+[node name="Title" type="Label" parent="Header" unique_id=660373987]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Lua REPL"
+metadata/_tc_uuid = "2243101180304174972"
 
-[node name="HistoryButton" type="MenuButton" parent="Header"]
+[node name="HistoryButton" type="MenuButton" parent="Header" unique_id=579010007]
 layout_mode = 2
 text = "History"
 flat = false
+metadata/_tc_uuid = "8364072846781908915"
 
-[node name="ResetButton" type="Button" parent="Header"]
+[node name="ResetButton" type="Button" parent="Header" unique_id=2104242283]
 layout_mode = 2
 tooltip_text = "Reset the Lua environment and REPL history"
 text = "Reset"
+metadata/_tc_uuid = "6214533990308019856"
 
-[node name="ClearButton" type="Button" parent="Header"]
+[node name="ClearButton" type="Button" parent="Header" unique_id=978617617]
 layout_mode = 2
 tooltip_text = "Clear the output text"
 text = "Clear"
+metadata/_tc_uuid = "7703402994173783028"
 
-[node name="Output" type="RichTextLabel" parent="."]
+[node name="Output" type="RichTextLabel" parent="." unique_id=1800962804]
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
 scroll_following = true
 selection_enabled = true
+metadata/_tc_uuid = "5730180873116522455"
 
-[node name="Footer" type="HBoxContainer" parent="."]
+[node name="Footer" type="HBoxContainer" parent="." unique_id=1978935347]
 layout_mode = 2
+metadata/_tc_uuid = "1937940105618660300"
 
-[node name="Input" type="LineEdit" parent="Footer"]
+[node name="Input" type="LineEdit" parent="Footer" unique_id=725065600]
 layout_mode = 2
 size_flags_horizontal = 3
 keep_editing_on_text_submit = true
+metadata/_tc_uuid = "4470826437980381304"
 
-[node name="RunButton" type="Button" parent="Footer"]
+[node name="RunButton" type="Button" parent="Footer" unique_id=587659142]
 layout_mode = 2
 text = "Run"
+metadata/_tc_uuid = "356264489489010575"
 
 [connection signal="pressed" from="Header/ResetButton" to="." method="reset"]
 [connection signal="pressed" from="Header/ClearButton" to="." method="clear"]
