@@ -373,38 +373,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 193, -128)
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "549097841172606702"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionRig" unique_id=2115097848]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -193, 117)
+[node name="Head" type="CollisionShape3D" parent="CollisionRig" unique_id=2115097848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 117)
 shape = SubResource("ConvexPolygonShape3D_pgq8l")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "8783983986247991877"
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionRig" unique_id=1307383076]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -193, 117)
+[node name="Body1" type="CollisionShape3D" parent="CollisionRig" unique_id=1307383076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 117.9)
 shape = SubResource("ConvexPolygonShape3D_8imrv")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "6501846293606874525"
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="CollisionRig" unique_id=1962932904]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -193, 117)
+[node name="Body2" type="CollisionShape3D" parent="CollisionRig" unique_id=1962932904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 120.3)
 shape = SubResource("ConvexPolygonShape3D_x3ulq")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "3489437095688357099"
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="CollisionRig" unique_id=759693260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -193, 117)
+[node name="Body3" type="CollisionShape3D" parent="CollisionRig" unique_id=759693260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 122.3)
 shape = SubResource("ConvexPolygonShape3D_d62lu")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "8003050961502160167"
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="CollisionRig" unique_id=1968318943]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -193, 117)
+[node name="Body4" type="CollisionShape3D" parent="CollisionRig" unique_id=1968318943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 124.2)
 shape = SubResource("ConvexPolygonShape3D_0yslr")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "406173603523438206"
 
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="CollisionRig" unique_id=1010872126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -193, 117)
+[node name="Tail" type="CollisionShape3D" parent="CollisionRig" unique_id=1010872126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 126.4)
 shape = SubResource("ConvexPolygonShape3D_u1icf")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "9188966984746559977"
