@@ -11,7 +11,7 @@ func _init(new_states:Array = [], initial:String = "") -> void:
 
 func DefineStates(new_states) -> void:
 
-	self.States = self.States or {}
+	statemachine.clear()
 
 	for state in new_states:
 		statemachine[state.name] = state
@@ -26,6 +26,7 @@ func Goto(state_name):
 	var next_state = statemachine.get(state_name)
 
 	if not next_state:
+		push_error("itswrong" + state_name)
 		return
 
 	var valid:bool = true

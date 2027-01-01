@@ -441,7 +441,6 @@ metadata/_tc_offline_added = true
 metadata/_tc_uuid = "6318117761958666576"
 
 [node name="PhysicRig" type="Node3D" parent="." unique_id=1582837688]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 193, -128)
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "549097841172606702"
 
@@ -451,7 +450,7 @@ metadata/_tc_offline_added = true
 metadata/_tc_uuid = "4190297543563550221"
 
 [node name="Head" type="CollisionShape3D" parent="PhysicRig/HeadRigid" unique_id=1210735502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 116.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 shape = SubResource("ConvexPolygonShape3D_pgq8l")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "8783983986247991877"
@@ -461,52 +460,50 @@ metadata/_tc_offline_added = true
 metadata/_tc_uuid = "7076147742536405176"
 
 [node name="HeadToTrunk" type="CollisionShape3D" parent="PhysicRig/HeadToTrunkRigid" unique_id=1865743187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 117.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.2)
 shape = SubResource("ConvexPolygonShape3D_8imrv")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "6501846293606874525"
 
 [node name="TrunkRigid" type="RigidBody3D" parent="PhysicRig" unique_id=609750032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 128)
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "2918834316279077099"
 
 [node name="Trunk" type="CollisionShape3D" parent="PhysicRig/TrunkRigid" unique_id=482216808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.699997)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.7000003)
 shape = SubResource("ConvexPolygonShape3D_x3ulq")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "3489437095688357099"
 
-[node name="TrunktoTailRigid" type="RigidBody3D" parent="PhysicRig" unique_id=870367865]
+[node name="TrunkToTailRigid" type="RigidBody3D" parent="PhysicRig" unique_id=870367865]
 mass = 0.8
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "3034657350474677900"
 
-[node name="TrunkToTail" type="CollisionShape3D" parent="PhysicRig/TrunktoTailRigid" unique_id=568812031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 122.3)
+[node name="TrunkToTail" type="CollisionShape3D" parent="PhysicRig/TrunkToTailRigid" unique_id=568812031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.7000003)
 shape = SubResource("ConvexPolygonShape3D_d62lu")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "8003050961502160167"
 
-[node name="TailconnectorRigid" type="RigidBody3D" parent="PhysicRig" unique_id=1371441195]
+[node name="TailConnectorRigid" type="RigidBody3D" parent="PhysicRig" unique_id=1371441195]
 mass = 0.6
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "3103015019060033345"
 
-[node name="Tailconnector" type="CollisionShape3D" parent="PhysicRig/TailconnectorRigid" unique_id=1034712841]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 124.2)
+[node name="Tailconnector" type="CollisionShape3D" parent="PhysicRig/TailConnectorRigid" unique_id=1034712841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.8)
 shape = SubResource("ConvexPolygonShape3D_0yslr")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "406173603523438206"
 
 [node name="TailFinRigid" type="RigidBody3D" parent="PhysicRig" unique_id=1324059897]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -193, 128)
 mass = 0.4
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "5638265474935793441"
 
 [node name="TailFin" type="CollisionShape3D" parent="PhysicRig/TailFinRigid" unique_id=1277217681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
 shape = SubResource("ConvexPolygonShape3D_u1icf")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "9188966984746559977"

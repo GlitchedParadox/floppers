@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2p8jup7jk16g"]
 
-[ext_resource type="PackedScene" uid="uid://0roa5u5mtltf" path="res://assets/plr_character.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://obv3eexmr5j" path="res://assets/fish_character.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://ckhyx7m76hepe" path="res://checker_black_512x512.png" id="3_h2yge"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_51g8e"]
@@ -322,5 +322,5 @@ mesh = SubResource("BoxMesh_erq7q")
 metadata/_tc_offline_added = true
 metadata/_tc_uuid = "4314283112357090295"
 
-[node name="PlrCharacter" parent="." unique_id=1661141624 instance=ExtResource("3_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 193, -128)
+[node name="FishCharacter" parent="." unique_id=1125005575 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 142, -213)
