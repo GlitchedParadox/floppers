@@ -1,7 +1,7 @@
 extends Node
 
 #@onready var camera = get_viewport().get_camera_3d()
-@onready var player = $".."
+@onready var player = $"../PhysicRig/HeadRigid"
 @onready var camera = $"../../PlayerCamera3D"
 
 var cameraoffest:Vector3 = Vector3(30,0,0)

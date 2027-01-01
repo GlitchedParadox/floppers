@@ -43,12 +43,31 @@ var jointconnections = [ ##1st is Head/name ,2nd SecondBody # 3rd is Anchore
 ]
 #joints -end
 
+#BoneLinks
+
+var spinebones = [
+	#NormalBones-- #1st bone is bonename , second is their respective Rigidbody
+	["Bone","HeadRigid"],
+	["Bone.007","HeadToTrunkRigid"],
+	["Bone.001","TrunkRigid"],
+	["Bone.002","TrunkToTailRigid"],
+	["Bone.003","TailConnectorRigid"],
+	["Bone.004","TailFinRigid"],
+]
+var finbones = [    #fin bones dont touchy touchy yet
+	"Bone.005",
+    "Bone.006"
+]
+
+var bone_offsets = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("imready")
 	
 	initalise_bodies()
+	
+	create_offsets()
 	
 	create_joints()
 	
@@ -176,11 +195,44 @@ func on_water_entered(OtherArea:Node3D) -> void:
 	
 	call_deferred("reset_ragdoll")
 
+func create_offsets() -> void:
+	bone_offsets.clear()
+	for connection in spinebones:
+		
+		var bone_index:int = skeleton.find_bone(connection[0])
+		var body = physicsrig.get_node_or_null(connection[1]) as RigidBody3D
+		
+		if bone_index == -1 or body == null:
+			print("missing ", connection)
+			continue
+		
+		var bone_world: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(bone_index)
+		bone_offsets[bone_index] = body.global_transform.affine_inverse() * bone_world
+		
 
+
+
+func updatevisualsync() -> void:
+	for connection in spinebones:
+		
+		var bone_index = skeleton.find_bone(connection[0])
+		var body = physicsrig.get_node_or_null(connection[1]) as RigidBody3D
+		
+		if body == null or not bone_offsets.has(bone_index):
+			print("missing", body + "//" + bone_index)
+			continue
+		
+		var target: Transform3D = body.global_transform * bone_offsets[bone_index]
+		skeleton.set_bone_global_pose(bone_index, skeleton.global_transform.affine_inverse() * target)
+		
+	
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if ragdoll_active:
+		updatevisualsync()
+
 
 
 func _physics_process(_delta: float) -> void:
